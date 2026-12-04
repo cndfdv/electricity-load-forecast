@@ -9,6 +9,25 @@ The primary dataset is ECL aggregate load. ETTh1/HUFL is used as a secondary
 industrial time-series benchmark. The ETTh1 `OT` column is not used as an
 electricity-load target because it represents transformer oil temperature.
 
+## Results at a glance
+
+iTransformer had the lowest mean absolute error (MAE) on aggregate ECL load
+at both horizons shown below. Values are means across five seeds, rounded
+to the nearest integer. Lower is better.
+
+| Model | ECL MAE, 24 hours | ECL MAE, 96 hours |
+| --- | ---: | ---: |
+| iTransformer | 26,083 | 37,548 |
+| DLinear | 27,038 | 39,159 |
+| PatchTST | 31,430 | 41,773 |
+| XGBoost | 31,738 | 42,534 |
+
+![Forecast accuracy on the aggregate ECL benchmark](paper/docx_figures/fig6_ecl_accuracy.png)
+
+[Full metrics for eight models and both datasets](results/main_results_final.csv) ·
+[Statistical tests](results/stat_tests_final.csv) ·
+[Reproduce the benchmark](#reproducing-the-paper-results)
+
 ## Environments
 
 Two conda/mamba environments are provided:
